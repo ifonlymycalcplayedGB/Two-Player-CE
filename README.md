@@ -21,7 +21,7 @@ Six games for two people on one calculator, side by side: player 1 on the arrows
 | Move (in Pong, up and down) | Arrows | × up, Ans down, 3 left, − right |
 | Fire, draw, pull | OK | EXE |
 
-On the TI-84 Plus CE, player 1 uses the arrows and 2nd. Player 2 uses 0 left, 2 up, . down, (−) right and enter.
+On the TI-84 Plus CE, player 1 uses the arrows and 2nd. Player 2 uses 1 left, 5 up, 2 down, 3 right and enter.
 
 | Key | Action |
 | --- | --- |

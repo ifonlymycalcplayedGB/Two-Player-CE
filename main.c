@@ -1,6 +1,6 @@
 /* 2 Players: Pong and more games for two people on one calculator.
  *
- * Modified December 2026: new player 2 keys on the TI-84 Plus CE (0 left, 2 up, . down, (-) right).
+ * Modified December 2026: new player 2 keys on the TI-84 Plus CE (1 left, 5 up, 2 down, 3 right).
  *
  * Player 1 holds the left of the keyboard (the arrows, and OK to act), player 2 the right (the keys
  * around +, and EXE to act), both at once; or player 2 is the computer, easy, normal or hard. Pong
@@ -77,8 +77,8 @@ enum { B_LEFT = 1, B_UP = 2, B_DOWN = 4, B_RIGHT = 8, B_FIRE = 16 };
 /* the keys: left, up, down, right, action */
 static const uint8_t KEYS[2][5] = {
   {eadk_key_left, eadk_key_up, eadk_key_down, eadk_key_right, eadk_key_ok},
-#ifdef __TICE__ /* player 2 on the CE: 0 left, 2 up, . down, (-) right (read as ans), enter */
-  {eadk_key_zero, eadk_key_two, eadk_key_dot, eadk_key_ans, eadk_key_exe}};
+#ifdef __TICE__ /* player 2 on the CE: 1 left, 5 up, 2 down, 3 right, enter */
+  {eadk_key_one, eadk_key_five, eadk_key_two, eadk_key_three, eadk_key_exe}};
 #else
   {eadk_key_three, eadk_key_multiplication, eadk_key_ans, eadk_key_minus, eadk_key_exe}};
 #endif
@@ -1517,14 +1517,9 @@ static void keyboard(int x0, int y0) {
     else if (k < 12 || (k >= 30 && (k - 30) % 6 == 5)) continue;
     else if (k < 30) x += (k - 12) % 6 * 20, y += 38 + (k - 12) / 6 * 12, w = 16;
     else x += (k - 30) % 6 * 24, y += 74 + (k - 30) / 6 * 14, w = 20, h = 10;
-    int key = k;
-#ifdef __TICE__ /* the CE's (-) is right beside . : light that spot of the picture */
-    if (k == eadk_key_ee) key = eadk_key_ans;
-    else if (k == eadk_key_ans) key = eadk_key_ee;
-#endif
     for (int q = 0; q < 2; q++)
       for (int i = 0; i < 5; i++)
-        if (KEYS[q][i] == key && KEYS_USED[game] >> i & 1 && !is_cpu(q)) p = q, b = i;
+        if (KEYS[q][i] == k && KEYS_USED[game] >> i & 1 && !is_cpu(q)) p = q, b = i;
     box(x, y, w, h, 3, p < 0 ? HEX(0x3A4268) : team[p]);
     if (p >= 0 && b == 4) disc(x + w / 2, y + h / 2, 2, WHITE);
     else if (p >= 0) tri(x + w / 2, y + h / 2, DIR[b], WHITE);
@@ -1613,7 +1608,7 @@ static void scene(void *ctx) {
     gfx_text_center(&np_font_body, 160, 229, opponent(), WHITE, 256);
     if (screen == S_RULES) {
 #ifdef __TICE__
-      static const char *const KEY[2][5] = {{"", "", "", "", "OK"}, {"0", "2", ".", "(-)", "enter"}};
+      static const char *const KEY[2][5] = {{"", "", "", "", "OK"}, {"1", "5", "2", "3", "enter"}};
 #else
       static const char *const KEY[2][5] = {{"", "", "", "", "OK"}, {"3", "x", "Ans", "-", "EXE"}};
 #endif
